@@ -1,0 +1,179 @@
+{
+  "$defs": {
+    "Bucket": {
+      "additionalProperties": false,
+      "description": "Private encrypted versioned object-storage intent.",
+      "properties": {
+        "encrypted": {
+          "const": true,
+          "default": true,
+          "title": "Encrypted",
+          "type": "boolean"
+        },
+        "public": {
+          "const": false,
+          "default": false,
+          "title": "Public",
+          "type": "boolean"
+        },
+        "versioned": {
+          "const": true,
+          "default": true,
+          "title": "Versioned",
+          "type": "boolean"
+        }
+      },
+      "title": "Bucket",
+      "type": "object"
+    },
+    "Postgres": {
+      "additionalProperties": false,
+      "description": "PostgreSQL storage intent; encryption cannot be disabled.",
+      "properties": {
+        "encrypted": {
+          "const": true,
+          "default": true,
+          "title": "Encrypted",
+          "type": "boolean"
+        },
+        "storage_gib": {
+          "default": 20,
+          "maximum": 100,
+          "minimum": 20,
+          "title": "Storage Gib",
+          "type": "integer"
+        }
+      },
+      "title": "Postgres",
+      "type": "object"
+    },
+    "Redis": {
+      "additionalProperties": false,
+      "description": "Redis cache requires encryption at rest and in transit.",
+      "properties": {
+        "encrypted": {
+          "const": true,
+          "default": true,
+          "title": "Encrypted",
+          "type": "boolean"
+        },
+        "transit_encrypted": {
+          "const": true,
+          "default": true,
+          "title": "Transit Encrypted",
+          "type": "boolean"
+        }
+      },
+      "title": "Redis",
+      "type": "object"
+    },
+    "Runtime": {
+      "additionalProperties": false,
+      "description": "Digest-pinned image and bounded desired replica count.",
+      "properties": {
+        "image": {
+          "maxLength": 256,
+          "not": {
+            "pattern": "[\\r\\n]"
+          },
+          "pattern": "^[a-z0-9][a-z0-9./:_-]*@sha256:[a-f0-9]{64}$",
+          "title": "Image",
+          "type": "string"
+        },
+        "replicas": {
+          "default": 2,
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Replicas",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "image"
+      ],
+      "title": "Runtime",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Developer-owned platform.yaml; contains no credentials or commands.",
+  "properties": {
+    "cost_center": {
+      "not": {
+        "pattern": "[\\r\\n]"
+      },
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$",
+      "title": "Cost Center",
+      "type": "string"
+    },
+    "owner": {
+      "maxLength": 40,
+      "not": {
+        "pattern": "[\\r\\n]"
+      },
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+      "title": "Owner",
+      "type": "string"
+    },
+    "postgres": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Postgres"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "redis": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Redis"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "runtime": {
+      "$ref": "#/$defs/Runtime"
+    },
+    "s3": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Bucket"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "service": {
+      "maxLength": 40,
+      "not": {
+        "pattern": "[\\r\\n]"
+      },
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+      "title": "Service",
+      "type": "string"
+    },
+    "ttl_hours": {
+      "default": 24,
+      "maximum": 168,
+      "minimum": 1,
+      "title": "Ttl Hours",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "service",
+    "owner",
+    "cost_center",
+    "runtime"
+  ],
+  "title": "Platform",
+  "type": "object"
+}

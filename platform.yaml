@@ -1,0 +1,16 @@
+service: checkout
+owner: platform-team
+cost_center: sandbox-001
+ttl_hours: 24
+runtime:
+  image: ghcr.io/example/checkout@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  replicas: 2
+postgres:
+  encrypted: true
+redis:
+  encrypted: true
+  transit_encrypted: true
+s3:
+  encrypted: true
+  public: false
+  versioned: true
