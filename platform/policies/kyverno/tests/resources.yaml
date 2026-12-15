@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: idp-pr-good
+  labels:
+    platform.io/owner: platform-team
+    platform.io/cost-center: sandbox
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: idp-pr-missing-owner
+  labels:
+    platform.io/cost-center: sandbox
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: idp-pr-missing-cost
+  labels:
+    platform.io/owner: platform-team
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: unrelated

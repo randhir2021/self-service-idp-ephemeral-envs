@@ -1,0 +1,38 @@
+{
+  "linux": {
+    "kubeconform": [
+      "https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-linux-amd64.tar.gz",
+      "9bc2bffbf71f261128533edaf912153948b7ff238f9a531ae6d34466ec287883"
+    ],
+    "gitleaks": [
+      "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz",
+      "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+    ],
+    "trivy": [
+      "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz",
+      "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6"
+    ],
+    "kyverno": [
+      "https://github.com/kyverno/kyverno/releases/download/v1.20.0/kyverno-cli_v1.20.0_linux_x86_64.tar.gz",
+      "06b8f3ca7b5626473be8fb4d343ad54ab84e317142766f72420e7d44b80942e2"
+    ]
+  },
+  "windows": {
+    "kubeconform": [
+      "https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-windows-amd64.zip",
+      "e3f56102bcf4f50b034a567e2482a1c5330799983ddd655952310211aef73d93"
+    ],
+    "gitleaks": [
+      "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_windows_x64.zip",
+      "d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e"
+    ],
+    "trivy": [
+      "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_windows-64bit.zip",
+      "a9edb7f1fa8cc1617368dc9012a949448f37e0649f3995028bf15d0915115ceb"
+    ],
+    "kyverno": [
+      "https://github.com/kyverno/kyverno/releases/download/v1.20.0/kyverno-cli_v1.20.0_windows_x86_64.zip",
+      "8f90ecd540b87252eb6d43702bdf2543f7fd026043b4b28de4540338cf247725"
+    ]
+  }
+}

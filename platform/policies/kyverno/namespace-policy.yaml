@@ -1,0 +1,23 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: idp-namespace-ownership
+spec:
+  validationActions: [Deny]
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ['']
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [namespaces]
+  matchConditions:
+    - name: idp-preview
+      expression: object.metadata.name.startsWith('idp-pr-')
+  validations:
+    - expression: >-
+        has(object.metadata.labels) &&
+        'platform.io/owner' in object.metadata.labels &&
+        object.metadata.labels['platform.io/owner'] != '' &&
+        'platform.io/cost-center' in object.metadata.labels &&
+        object.metadata.labels['platform.io/cost-center'] != ''
+      message: Preview namespaces require owner and cost-center metadata.
